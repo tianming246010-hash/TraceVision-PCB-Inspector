@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TraceVision · PCB 检测工作台</title><link rel="stylesheet" href="/desk.css"><link rel="icon" href="data:,"></head>
+<body>
+<header><strong><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M2 13V4h10m10 0h10v9M2 21v9h10m10 0h10v-9M8 12l9 11 9-11"/></svg>Trace<span>Vision</span></strong><nav><button id="desk" class="on" data-i="grid">检测工作台</button><button id="history" data-i="list">检测记录</button></nav><div class="sp"></div><small id="model">正在连接模型</small><button id="exportResults" data-i="download">导出记录</button></header>
+<main>
+<section id="viewer">
+<div class="bar"><b id="filename">图像预览</b><em id="source"></em><div class="sp"></div><div class="toggle"><button id="original">原图</button><button id="marked" class="on">标注</button></div><i></i><button id="save" title="保存标注图" data-i="download"></button><button id="expand" title="专注视图 · F" data-i="expand"></button></div>
+<div id="stage"><canvas id="image"></canvas><div id="empty">
+<svg width="82" height="82" viewBox="0 0 82 82" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="5" y="5" width="72" height="72" rx="19" fill="#62e4c30a" stroke="#314e4c"/>
+<path d="M22 31v-8h9m20 0h9v8M22 51v8h9m20 0h9v-8M41 51V31m-9 9 9-9 9 9"/></svg>
+<h1>导入待检测图像</h1><p>将图片拖放至此，或从本地选择文件</p>
+<button data-i="upload" id="pick">选择图片</button>
+<small>JPG · PNG · BMP　/　单张 ≤ 16 MiB　/　支持多选及文件夹</small>
+</div><div id="scan"></div><div id="tools"><button id="minus" title="缩小" data-i="minus"></button><output id="scale">—</output><button id="plus" title="放大" data-i="plus"></button><i></i><button id="fit" title="适应窗口 · 双击画布" data-i="fit"></button></div></div>
+<div class="status"><span id="size">—</span><span id="coords">X —　 Y —</span><div class="sp"></div><span>滚轮缩放 · 拖动平移 · 双击复位</span></div>
+</section>
+<section id="queue"><div class="bar"><b>图像队列</b><em id="count">0</em><button id="replace">替换当前</button><input type="file" hidden id="replacement" accept="image/jpeg,image/png,image/bmp"><div class="sp"></div><button id="clear" title="清空队列" data-i="trash"></button><button hidden id="retry">重试失败</button><button id="batch" data-i="play">批量检测</button><button id="folder">导入文件夹</button><input type="file" id="directory" webkitdirectory multiple hidden><button id="upload" data-i="upload">导入图片</button><input type="file" hidden multiple accept="image/jpeg,image/png,image/bmp" id="files"></div><div class="rail"><button id="prev" aria-label="上一页">‹</button><div id="strip"></div><button id="next" aria-label="下一页">›</button></div>
+<div id="progress" hidden><span id="work"></span><progress id="meter"></progress><span id="summary"></span><span id="page"></span></div></section>
+<aside><div class="bar"><b>检测分析</b><div class="sp"></div><em id="verdict">等待检测</em></div>
+<div id="stats"><div>候选缺陷<strong id="num">—</strong></div><div>最高置信度<strong id="max">—</strong></div><div><span id="timeLabel">推理耗时</span><strong id="ms">—</strong></div></div>
+<div class="bar sub"><b>缺陷明细</b><div class="sp"></div><button id="reset">全图</button><button id="sort">置信度 ↓</button></div>
+<div id="details"></div>
+<div id="config"><label>置信度阈值 <output id="value">0.25</output></label><input id="threshold" type="range" min="5" max="90" step="5" value="25">
+<div id="modes"><button data-t="15">高灵敏</button><button data-t="25" class="on">标准</button><button data-t="50">严格</button></div>
+<button id="run" data-i="scan">开始检测</button><small id="note">仅辅助人工复核，未检出不代表合格</small></div>
+</aside></main>
+<dialog id="records"><div class="bar"><b>检测记录 · 当前队列</b><div class="sp"></div><button id="close">关闭 ×</button></div><div id="rows"></div></dialog>
+<div id="toast" role="status"></div><script src="/desk.js"></script></body></html>
